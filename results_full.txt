@@ -1,0 +1,43 @@
+C:\Users\ACER\Downloads\Trisomie\train_anomaly_model.py:149: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(x='Chromosome', y='Anomaly_Score_Z', data=res_df, palette='viridis')
+Loading datasets...
+Control samples: 2195
+Patient samples: 220
+Training Gradient Boosting Regressor on Control data...
+Training MSE: 13.6606
+Training R▓ Score: 0.7941
+Model saved to: trisomy_detection_model.joblib
+Predicting on Patient data...
+
+--- Anomaly Detection Results (Z-Score of Residuals per Chromosome) ---
+Chromosome  Mean_Residual  Anomaly_Score_Z
+         1       1.966980        -0.509159
+         2       1.867809        -0.630730
+         3       1.930304        -0.554119
+         4       2.306142        -0.093391
+         5       2.265109        -0.143692
+         6       2.634852         0.309565
+         7       2.141605        -0.295092
+         8       2.040974        -0.418452
+         9       1.837686        -0.667657
+        10       2.399218         0.020708
+        11       2.046650        -0.411494
+        12       1.819458        -0.690002
+        13       1.818772        -0.690843
+        14       2.857897         0.582989
+        15       2.377701        -0.005669
+        16       2.287257        -0.116542
+        17       2.912414         0.649819
+        18       2.465458         0.101909
+        19       2.726905         0.422410
+        20       1.927542        -0.557505
+        21       5.711590         4.081244
+        22       2.068836        -0.384297
+
+[!] DETECTED ANOMALIES:
+   Chromosome  Mean_Residual  Std_Residual  Count  Anomaly_Score_Z
+13         21        5.71159      0.764039     10         4.081244
+Saved plot to trisomy_detection_scores.png
